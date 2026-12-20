@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source": {
+    "archive": "六周对战谱.zip",
+    "archiveSha256": "4cdf82fd67ee524f146f65ec828de511ba1bcf698960fff77be9641c5e874ab1",
+    "repository": "https://github.com/123qiu-jie/six-continents-chess-",
+    "startingCommit": "20e9066a0bee0ab10b29afe5a9cace6639db2ec8702e7634228f5b1a23de6945",
+    "note": "起点提交只包含 README 与压缩包；data/raw/ 为原始压缩包解压出的逐字副本。"
+  },
+  "matches": [
+    {
+      "id": "p1",
+      "title": "对战谱 p1",
+      "file": "六周对战谱p1.txt",
+      "group": "standard",
+      "raw": "从0开始，到5结束\r\n\r\n\r\n\r\na 1,1\r\nb 2,1\r\na 0,2\r\nb 2,0\r\na 1,2\r\nb 3,1\r\na 3,0\r\nb 3,2\r\na 4,1\r\nb 5,2\r\na 1,3\r\nb 4,3\r\na 4,2\r\nb 0,3\r\na 2,2\r\nb 2,3\r\na 1,4\r\nb 5,4\r\na 1,0\r\nb 1,5\r\na 0,1\r\na 2,1\r\nb 4,4\r\na 5,3\r\nb 3,4\r\na 0,0\r\na 5,2\r\nb 3,3\r\nb 5,3\r\na 2,4\r\nb 4,5\r\na 4,0\r\nb 3,5\r\nb 3,0\r\na 5,5\r\nb 5,1\r\na 0,4\r\nb 2,5\r\na 5,0\r\nb 0,5\r\n已铺满\r\n/5,3  5,2  3,0  2,1   \r\n\r\n移动\r\n\r\nb 5,1-5,2\r\nb /4,0\r\na 1,1-2,1\r\nb 2,0-3,0\r\nb /0,2 1,2  1,0\r\na 0,1-1,1\r\nb 5,4-5,3\r\nb /4,1\r\na 1,3-1,2\r\n"
+    },
+    {
+      "id": "p2",
+      "title": "对战谱 p2",
+      "file": "六周对战谱p2.txt",
+      "group": "standard",
+      "raw": " 从0开始，到5结束\r\n \r\n \r\n a 4,4\r\n b 3,3\r\n a 3,5\r\n b 5,3\r\n a 3,4\r\n b 4,2\r\n a 4,1\r\n b 3,1\r\n a 2,0\r\n b 3,2\r\n a 4,5\r\n a 3,2\r\n b 4,3\r\n a 5,2\r\n b 3,0\r\n a 2,4\r\n b 2,5\r\n a 1,3\r\n b 0,2\r\n a 1,4\r\n b 0,4\r\n a 5,4\r\n b 2,3\r\n a 5,5\r\n a 5,3\r\n b 2,2\r\n a 1,2\r\n b 2,1\r\n a 1,1\r\n b 0,3\r\n a 1,0\r\n b 1,5\r\n a 0,1\r\n b 0,0\r\n a 5,1\r\n b 4,0\r\n a 5,0\r\n b 0,5\r\n 铺满\r\n \r\n /3,2  5,3\r\n \r\n  移动\r\n \r\n b  4,3-5,3\r\n a 4,4-4,3\r\n b 3,1-3,2\r\n b /4,3\r\n a 3,4-4,4\r\n a /5,3\r\n b 3,0-3,1\r\n b /3,5\r\n a 4,5-3,5\r\n b 3,3-3,4\r\n a 5,4-5,3\r\n a /0,2\r\n b 2,3-3,3\r\n b /4,1\r\n a 5,1-4,1\r\n b 3,3-2,3\r\n a 1,2-0,2\r\n a /2,3\r\n b 3,2-3,3\r\n a 2,0-3,0\r\n a /2,2\r\n b 3,1-3,2\r\n b /0,1\r\n a 3,5-4,5\r\n b 3,2-2,2\r\n a 1,0-2,0\r\n a /3,3\r\n"
+    },
+    {
+      "id": "p3",
+      "title": "对战谱 p3",
+      "file": "六周对战谱p3.txt",
+      "group": "standard",
+      "raw": " 从0开始，到5结束\r\n \r\n \r\n a 3,3\r\n b 4,4\r\n a 5,3\r\n b 4,3\r\n a 4,1\r\n b 5,2\r\n a 2,5\r\n b 1,4\r\n a 2,4\r\n b 3,4\r\n a 4,2\r\n b 3,5\r\n a 3,1\r\n b 4,5\r\n b 4,2\r\n a 5,1\r\n b 5,4\r\n a 5,5\r\n b 3,0\r\n a 4,0\r\n b 5,0\r\n a 2,2\r\n b 2,1\r\n a 1,3\r\n b 0,4\r\n a 1,2\r\n b 2,3\r\n a 0,2\r\n b 1,1\r\n a 0,3\r\n a 2,3\r\n b 1,5\r\n a 0,5\r\n b 2,0\r\n a 1,0\r\n b 0,1\r\n a 3,2\r\n b 0,0\r\n铺满\r\n/4,2   2,3\r\n\r\n移动\r\n\r\n\r\n b 4,3-4,2\r\n a 3,3-4,3\r\n b 3,4-3,3\r\n a 2,4-2,3\r\n a /3,3"
+    },
+    {
+      "id": "alt-p1",
+      "title": "对战谱-2 p1",
+      "file": "六周对战谱-2-p1.txt",
+      "group": "disputed",
+      "raw": "另一个人，可能是玩法不一样或者不懂规则\r\n从0开始，到5结束\r\n\r\n\r\n\r\na 5,2\r\nb 4,1\r\na 4,2\r\nb 4,3\r\na 3,2\r\nb 4,4\r\na 5,3\r\nb 3,4\r\na 3,3\r\nb 3,5\r\na 2,2\r\nb 2,3\r\na 3,1\r\nb 2,1\r\na 2,0\r\na 0,2\r\nb 1,2\r\na 1,1\r\na 1,3\r\nb 0,3\r\na 1,4\r\nb 3,0\r\nb 4,5\r\nb 0,1\r\nb 5,4\r\na 0,4\r\nb 5,5\r\nb 4,0\r\na 1,5\r\nb 0,5\r\na 2,4\r\nb 5,1\r\na 2,5\r\na 1,0\r\nb 5,0\r\nb 0,0\r\n铺满\r\n\r\nb/5,2\r\na/(想拿2,3被对家放回去了）0,1\r\n\r\n移动\r\n\r\nb 5,1-5,2\r\nb /3,3\r\na 0,2-0,1\r\nb 5,2-5,1\r\nb /0,1\r\na 4,2-5,2\r\n"
+    },
+    {
+      "id": "alt-p2",
+      "title": "对战谱-2 p2",
+      "file": "六周对战谱-2-p2.txt",
+      "group": "disputed",
+      "raw": "另一个人，可能是玩法不一样或者不懂规则\r\n从0开始，到5结束\r\n\r\n\r\n\r\na 3,5\r\nb 2,4\r\na 4,4\r\nb 5,3\r\na 3,4\r\nb 4,3\r\na 4,5\r\na 2,3\r\nb 4,2\r\na 1,2\r\nb 0,1\r\na 2,2\r\nb 3,1\r\na 2,0\r\nb 3,3\r\na 3,2\r\nb 5,2\r\nb 5,1\r\na 1,1\r\nb 4,1\r\nb 3,0\r\nb 4,0\r\nb 5,0\r\nb 1,5\r\nb 2,1\r\na 0,2\r\na 1,3\r\na 0,3\r\na 1,4\r\nb 2,5\r\na 0,4\r\na 5,4\r\nb 5,5\r\na 1,0\r\nb 0,0\r\n未铺满（还差0,5）\r\na /2,5\r\nb 0,5\r\n\r\n\r\nb /3,2\r\n\r\n移动\r\n\r\nb 3,1-3,2\r\nb /1,0\r\na 3,5-2,5\r\na /2,1\r\nb 3,2-3,1\r\nb /4,4\r\na 2,2-3,2\r\nb 4,3-4,4\r\na 3,2-2,2\r\na /（想拿3,3不让拿）0,1\r\nb 4,4-4,3\r\nb /4,5\r\na 2,2-3,2\r\nb 0,0-1,0\r\na 1,2-2,2\r\nb 5,5-4,5\r\na 1,3-1,2\r\nb 4,5-3,5\r\na 1,2-1,3\r\na /3,5\r\nb 4,3-4,4\r\na 0,2-1,2\r\na /5,3\r\nb 5,2-5,3\r\na 0,3-0,2\r\na /（4,2和3,0不让拿）5,3\r\nb 5,1-5,2\r\nb /1,4\r\na 0,4-0,3\r\na /3,3\r\nb 5,2-5,1\r\nb /2,5\r\na 3,4-3,3\r\na /2,4\r\nb 4,4-4,3\r\na 2,2-2,1\r\nb 5,1-5,2\r\nb /2,3\r\na 3,2-2,2\r\na /5,0\r\nb 4,2-3,2\r\na 3,3-2,3\r\na /3,2\r\nb 4,3-4,2\r\na 2,2-3,2\r\nb 4,1-5,1\r\na 3,2-2,2\r\na /3,0  \r\nb 3,1-3,0\r\na 2,2-3,2\r\nb 4,0-4,1\r\nb /2,3\r\na 1,2-2,2\r\nb 1,5-1,4\r\na 0,2-1,2\r\na /1,4\r\n"
+    }
+  ]
+}

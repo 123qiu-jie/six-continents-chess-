@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>对弈台 · 六洲棋谱室</title>
+    <meta
+      name="description"
+      content="在线下一盘六洲棋：人机对弈或双人对坐。6×6 棋盘、十八子布局、成阵得子。"
+    />
+    <meta name="theme-color" content="#f3ecdd" />
+    <meta property="og:title" content="来，下一盘六洲棋 · 六洲棋谱室" />
+    <meta property="og:description" content="从手抄棋谱到真正可下的棋盘：人机对弈、双人对坐、自动行棋记。" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/play.css" />
+  </head>
+  <body class="play-page">
+    <a class="skip-link" href="#play-main">跳到棋盘</a>
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="六洲棋谱室 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" />
+              <g fill="#f5eddc">
+                <circle cx="13" cy="13" r="3.2" /><circle cx="20" cy="13" r="3.2" /><circle cx="27" cy="13" r="3.2" />
+                <circle cx="13" cy="20" r="3.2" /><circle cx="20" cy="20" r="3.2" fill="#e16543" /><circle cx="27" cy="20" r="3.2" />
+                <circle cx="13" cy="27" r="3.2" /><circle cx="20" cy="27" r="3.2" /><circle cx="27" cy="27" r="3.2" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <b>六洲棋谱室</b>
+            <small>Six Continents · Play &amp; Archive</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="play.html" class="is-current" aria-current="page">对弈</a>
+          <a href="index.html#atlas">打谱台</a>
+          <a href="index.html#notes">规则观察</a>
+        </nav>
+        <a class="nav-source" href="https://github.com/123qiu-jie/six-continents-chess-" target="_blank" rel="noopener noreferrer">
+          <span>项目仓库</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h8.5v8.5M13 3 3 13" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="play-main" id="play-main">
+      <div class="play-toolbar">
+        <div class="play-title-group">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>对弈台 · PLAY</p>
+          <h1>来，下一盘<em>六洲棋</em>。</h1>
+        </div>
+        <div class="play-toolbar-controls">
+          <div class="segmented mode-switch" role="group" aria-label="对弈模式">
+            <button type="button" class="segmented-btn is-active" data-mode="ai" aria-pressed="true">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6 11.7 7l4.5 1.7-4.5 1.7L10 15l-1.7-4.6-4.5-1.7L8.3 7z" /><circle cx="15.2" cy="15" r="1.6" /></svg>
+              人机对弈
+            </button>
+            <button type="button" class="segmented-btn" data-mode="local" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6.2" r="2.5" /><path d="M2.7 15.5c.3-2.8 2-4.4 4.3-4.4s4 1.6 4.3 4.4" /><circle cx="13.8" cy="6.8" r="2" /><path d="M12.8 10.9c2.3-.3 4.1 1.2 4.5 4" /></svg>
+              双人对坐
+            </button>
+          </div>
+          <div class="level-switch" id="level-switch" role="group" aria-label="电脑棋力">
+            <span class="level-label">电脑棋力</span>
+            <div class="segmented level-options">
+              <button type="button" class="segmented-btn is-active" data-level="easy" aria-pressed="true">入门</button>
+              <button type="button" class="segmented-btn" data-level="normal" aria-pressed="false">稳健</button>
+              <button type="button" class="segmented-btn" data-level="hard" aria-pressed="false">老练</button>
+            </div>
+          </div>
+          <button type="button" class="new-game-btn" id="btn-new">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 8.2A6.7 6.7 0 1 0 16.8 11" /><path d="M16.7 3.8v4.7h-4.8" /></svg>
+            新开一局
+          </button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-main-col">
+          <div class="player-strip" aria-label="双方棋手">
+            <div class="player-card player-a" id="player-a">
+              <span class="player-avatar" aria-hidden="true">墨</span>
+              <div class="player-copy">
+                <div class="player-name-row"><h2 id="player-a-name">你</h2><span class="player-role-chip" id="player-a-chip">先手</span></div>
+                <p id="player-a-role">墨方 · 执 a</p>
+              </div>
+              <div class="player-tally"><strong id="player-a-count">18</strong><span>子在盘</span></div>
+            </div>
+            <div class="versus-mark" aria-hidden="true"><i></i><span>对</span><i></i></div>
+            <div class="player-card player-b" id="player-b">
+              <span class="player-avatar" aria-hidden="true">朱</span>
+              <div class="player-copy">
+                <div class="player-name-row"><h2 id="player-b-name">电脑</h2><span class="player-role-chip" id="player-b-chip">后手</span></div>
+                <p id="player-b-role">朱方 · 执 b</p>
+              </div>
+              <div class="player-tally"><strong id="player-b-count">18</strong><span>子在盘</span></div>
+            </div>
+          </div>
+
+          <section class="game-stage" aria-label="六洲棋对弈棋盘">
+            <div class="game-stage-head">
+              <div class="game-phase-group">
+                <span class="game-phase-badge place" id="game-phase-badge">布局阶段</span>
+                <span class="game-progress" id="game-progress">已落 0 / 18 子</span>
+              </div>
+              <span class="game-stage-note" id="game-stage-note">墨方先行</span>
+            </div>
+            <div class="game-board-frame">
+              <div
+                id="game-board"
+                class="game-board-host board-host"
+                tabindex="0"
+                role="application"
+                aria-label="六洲棋棋盘，6乘6，坐标从0到5"
+              ></div>
+              <div class="result-overlay" id="result-overlay" hidden>
+                <div class="result-card" role="dialog" aria-modal="false" aria-labelledby="result-title">
+                  <span class="result-seal" id="result-seal">胜</span>
+                  <p class="result-kicker">对局终了 · GAME OVER</p>
+                  <h2 id="result-title">你赢了。</h2>
+                  <p id="result-desc"></p>
+                  <div class="result-actions">
+                    <button type="button" class="result-primary" id="result-again">再来一局</button>
+                    <button type="button" class="result-ghost" id="result-close">看看终局</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="game-stage-foot">
+              <span class="stage-legend-item"><i class="gl-dot gl-place"></i>可落空点</span>
+              <span class="stage-legend-item"><i class="gl-dot gl-move"></i>可走位置</span>
+              <span class="stage-legend-item"><i class="gl-dot gl-select"></i>选中的己子</span>
+              <span class="stage-legend-item"><i class="gl-dot gl-target"></i>可提的敌子</span>
+              <span class="stage-legend-item"><i class="gl-dot gl-gold"></i>刚落 / 刚运到</span>
+            </div>
+          </section>
+
+          <p class="play-footnote">
+            <span>金圈标记刚行动的棋子；得分阵型会亮起金色底光。</span>
+            <a href="#playbook">本版规则与简化说明 <span aria-hidden="true">↓</span></a>
+          </p>
+        </div>
+
+        <aside class="game-side" aria-label="对局信息">
+          <section class="turn-panel is-play" id="turn-panel" aria-live="polite">
+            <div class="turn-panel-top">
+              <span class="micro-label">当前回合</span>
+              <span class="soft-badge" id="turn-tag">布局阶段</span>
+            </div>
+            <div class="turn-panel-title">
+              <span class="side-chip side-a" id="turn-chip">a</span>
+              <h2 id="turn-title">轮到你落子</h2>
+            </div>
+            <p class="turn-hint" id="turn-hint">点击棋盘上的任意空点，放下第一颗墨子。</p>
+            <div class="turn-reward" id="turn-reward" hidden></div>
+          </section>
+
+          <section class="game-info-card status-card">
+            <div class="info-head">
+              <span class="micro-label">对局进程</span>
+              <span class="soft-badge" id="phase-pill">布局 · 第 1 手</span>
+            </div>
+            <div class="phase-steps" aria-hidden="true">
+              <div class="phase-step is-active" id="phase-step-place"><i>壹</i><span>布局</span><small>落满十八子</small></div>
+              <div class="phase-link"></div>
+              <div class="phase-step" id="phase-step-move"><i>贰</i><span>运子</span><small>成阵者得子</small></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-cell"><span>墨方已提</span><b id="stat-captured-a">0</b><small>颗朱子</small></div>
+              <div class="stat-cell"><span>朱方已提</span><b id="stat-captured-b">0</b><small>颗墨子</small></div>
+              <div class="stat-cell"><span>已计阵型</span><b><span id="stat-used-a">0</span><small> / </small><span id="stat-used-b">0</span></b><small>墨 / 朱</small></div>
+              <div class="stat-cell"><span>和棋计时</span><b id="stat-noprog">0</b><small>/ 60 步</small></div>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="quiet-action" id="btn-undo" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 3.8 8.7l3.7 3.7" /><path d="M4 8.7h6.8a5 5 0 0 1 5 5v1" /></svg>
+                悔棋
+              </button>
+              <button type="button" class="quiet-action quiet-danger" id="btn-resign" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.6M5 4.2c3.2-1.7 6.6 1.8 10 .2v6.8c-3.4 1.6-6.8-1.9-10-.2" /></svg>
+                认输
+              </button>
+            </div>
+          </section>
+
+          <section class="game-info-card log-card">
+            <div class="log-head">
+              <div class="log-title"><span class="micro-label">行棋记</span><span class="log-count" id="log-count">尚未落子</span></div>
+              <button type="button" class="copy-btn" id="btn-copy" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.3" height="9.3" rx="1.8" /><path d="M13 7V5.4A1.7 1.7 0 0 0 11.3 3.7H5.4A1.7 1.7 0 0 0 3.7 5.4v5.9c0 .9.7 1.7 1.7 1.7H7" /></svg>
+                复制棋谱
+              </button>
+            </div>
+            <ol class="move-log" id="move-log" aria-label="行棋记录"></ol>
+          </section>
+
+          <section class="rule-peek">
+            <span class="micro-label">一分钟懂规则</span>
+            <h3>成阵提子，<br />把对方打到只剩三子。</h3>
+            <p>布局阶段只认「成方」；运子阶段再认横竖斜的三连至六连。每一手只取最高分值，每种阵型每方只计一次。</p>
+            <div class="score-chips" aria-label="阵型提子分值">
+              <span>成方 <b>1</b></span><span>三 / 四连 <b>1</b></span><span>五连 <b>2</b></span><span>六连 <b>3</b></span>
+            </div>
+            <a href="#playbook" class="rule-peek-link">为什么这样定规则？看完整说明 <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+
+      <section class="playbook" id="playbook" aria-labelledby="playbook-title">
+        <div class="playbook-head">
+          <div>
+            <p class="section-index"><span>弈</span> Playbook · 对弈规则</p>
+            <h2 id="playbook-title">先把规则说清楚，<br class="mobile-break" /><em>再落子。</em></h2>
+          </div>
+          <p>
+            民间六洲棋的各地方言、吃子数量、成集形状与保护规则并不统一。这里把「可玩版」用到的口径完整写出：它从手抄棋谱的实际表现与公开资料提炼而来，是一套明确的对弈约定，不冒充唯一官方规则。
+          </p>
+        </div>
+
+        <div class="playbook-grid">
+          <article class="play-rule-card">
+            <span class="rule-no">01</span>
+            <h3>十八子落定，再开始运子</h3>
+            <p>棋盘 6 × 6，共 36 个点，双方各 18 颗子。墨方（a）先落子，轮流在空点放子，直到双方都完成 18 次落子。</p>
+            <p>随后进入运子：<strong>按手抄棋谱的次序，后手朱方（b）先运子。</strong>每次把自己一颗子移到上下左右相邻的空点，不能斜走或越过棋子。</p>
+          </article>
+          <article class="play-rule-card">
+            <span class="rule-no">02</span>
+            <h3>什么阵型能换来提子权</h3>
+            <p>落子或运子后，只看穿过这颗「刚落 / 刚运到」棋子的阵型，并取其中最高的一项：</p>
+            <div class="score-table" role="table" aria-label="阵型与提子权">
+              <div role="row"><span role="cell">成方 <small>2×2 小方格</small></span><b role="cell">提 1 子</b></div>
+              <div role="row"><span role="cell">三连 / 四连 <small>横、竖、斜均可</small></span><b role="cell">提 1 子</b></div>
+              <div role="row"><span role="cell">五连 <small>连续五颗</small></span><b role="cell">提 2 子</b></div>
+              <div role="row"><span role="cell">六连 <small>整线贯通</small></span><b role="cell">提 3 子</b></div>
+            </div>
+            <p class="rule-em">布局阶段只结算「成方」，三连以上的线只在运子阶段计分。同一手多个阵型同时出现时不叠加，只取最高分。</p>
+          </article>
+          <article class="play-rule-card">
+            <span class="rule-no">03</span>
+            <h3>提子要立刻选，阵型只计一次</h3>
+            <p>得到提子权后，依次点选对方的棋子移出棋盘，直到提满；若对方盘上已没有足够敌子，提完即止。</p>
+            <p>每一种具体阵型（同一组格子）对每一方只计一次：拆散后原样重组不再得分，换形状或换格子则可能再次得分。这能避免来回摆动同一颗子反复刷子。</p>
+            <p>对方盘面降到 <strong>3 颗或更少</strong>即获胜。布局阶段盘面暂时被打空不算输——手里还有未落的子。连续 60 个单步没有新阵型得分，或双方都无子可动，判和棋。</p>
+          </article>
+          <article class="play-rule-card play-rule-compare">
+            <span class="rule-no">04</span>
+            <h3>这是可玩简化版，不是唯一乡土口径</h3>
+            <p>手抄棋谱里能直接看到：布局提子全部伴随成方，运子时才出现三连、六连等提子；本版据此把两阶段的计分分开。<strong>但</strong>棋谱也有单靠本版规则解释不了的提子，公开资料的「成集」「成洲」「三子保护」「成型次数」等细则更多。</p>
+            <p>本版有意不设「已成型的敌子不可提」保护，也不要求落子阶段等全部结束才统一拿掉被提的子。先把一盘棋下起来，规则口径的进一步考证留在打谱台与整理笔记里。</p>
+            <a href="docs/GAME_RULES.md" class="playbook-link">阅读可玩版规则细则与设计取舍 <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="playbook-foot">
+          <p>想对照真实手抄棋谱？五局原始记录、逐手回放与「不让拿」的争议现场都在打谱台。</p>
+          <div>
+            <a class="btn playbook-btn-solid" href="index.html#atlas">去棋谱打谱台</a>
+            <a class="btn playbook-btn-ghost" href="index.html">返回六洲棋谱室</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-small" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" /><g fill="#f5eddc"><circle cx="13" cy="13" r="3.2" /><circle cx="20" cy="13" r="3.2" /><circle cx="27" cy="13" r="3.2" /><circle cx="13" cy="20" r="3.2" /><circle cx="20" cy="20" r="3.2" fill="#e16543" /><circle cx="27" cy="20" r="3.2" /><circle cx="13" cy="27" r="3.2" /><circle cx="20" cy="27" r="3.2" /><circle cx="27" cy="27" r="3.2" /></g></svg>
+          </span>
+          <div><b>六洲棋谱室</b><small>从五张手抄棋谱，到一盘真正可以下的棋。</small></div>
+        </div>
+        <p class="footer-fine">对弈台采用本项目公开声明的简化规则；原始棋谱权利归原作者。本站是资料整理与可玩化实验，不代表任何官方规则口径。</p>
+        <a class="back-top" href="#top">回到开头 <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="src/play.js"></script>
+  </body>
+</html>
