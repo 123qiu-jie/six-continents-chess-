@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>六洲棋谱室 · 五张手抄棋谱的数字打谱台</title>
+    <meta
+      name="description"
+      content="把仓库里仅有的五局六洲棋（六周棋）手抄棋谱，做成可以逐手回放、核验阵型与提子的数字打谱台。"
+    />
+    <meta name="theme-color" content="#f3ecdd" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#atlas">跳到打谱台</a>
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="六洲棋谱室 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" />
+              <g fill="#f5eddc">
+                <circle cx="13" cy="13" r="3.2" />
+                <circle cx="20" cy="13" r="3.2" />
+                <circle cx="27" cy="13" r="3.2" />
+                <circle cx="13" cy="20" r="3.2" />
+                <circle cx="20" cy="20" r="3.2" fill="#e16543" />
+                <circle cx="27" cy="20" r="3.2" />
+                <circle cx="13" cy="27" r="3.2" />
+                <circle cx="20" cy="27" r="3.2" />
+                <circle cx="27" cy="27" r="3.2" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <b>六洲棋谱室</b>
+            <small>Six Continents · Play &amp; Archive</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="play.html" class="nav-play">开始对弈</a>
+          <a href="#atlas">打谱台</a>
+          <a href="#notes">规则观察</a>
+          <a href="#about">资料来源</a>
+        </nav>
+        <a
+          class="nav-source"
+          href="https://github.com/123qiu-jie/six-continents-chess-"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>项目仓库</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h8.5v8.5M13 3 3 13" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ───────────────────────────── Hero ───────────────────────────── -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>六洲棋 · 对弈与数字档案 · VOL.02</p>
+          <h1 id="hero-title">五张棋谱，<br /><em>一盘还没下完的棋。</em></h1>
+          <p class="lede">
+            六洲棋，又叫六周棋。它写在纸片、石子与口耳相传里，棋盘只有六条线，却容得下十八颗子的进退。
+            我们先把手记做成逐手回看的打谱台；现在，同一张棋枰也可以真正下一盘。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="play.html">
+              开始对弈
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+            </a>
+            <a class="btn btn-quiet" href="#atlas">进入打谱台 <span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-stats" aria-label="档案概览">
+            <div>
+              <dd id="stat-records">05</dd>
+              <dt>局原始棋谱</dt>
+            </div>
+            <div>
+              <dd id="stat-steps">250</dd>
+              <dt>个可回放步骤</dt>
+            </div>
+            <div>
+              <dd id="stat-captures">47</dd>
+              <dt>颗谱载提子</dt>
+            </div>
+            <div class="stat-accent">
+              <dd><span id="stat-standard">3</span><small> + </small><span id="stat-disputed">2</span></dd>
+              <dt>规范样本 + 存疑样本</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-label="第一局布局完成时的装饰棋盘">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <div class="hero-board-card">
+            <div class="art-head">
+              <span class="art-kicker">手记 · 第一局</span>
+              <span class="art-step">第 36 步 / 布局完成</span>
+            </div>
+            <div id="hero-board" class="hero-board-host"></div>
+            <div class="art-foot">
+              <span><i class="dot dot-a"></i>a 方 · 墨子 16</span>
+              <span><i class="dot dot-b"></i>b 方 · 朱子 16</span>
+            </div>
+          </div>
+          <div class="art-float art-float-note" aria-hidden="true">
+            <span class="art-float-label">谱面小发现</span>
+            <strong>「铺满」<br />不等于 36 子在盘</strong>
+            <small>布局中已被提掉 4 颗</small>
+          </div>
+          <div class="art-seal" aria-hidden="true"><span>六洲</span></div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>成方</span><i></i><span>成集</span><i></i><span>成洲</span><i></i><span>落子</span><i></i><span>运子</span><i></i><span>打码</span><i></i><span>十八子</span><i></i><span>六洲</span><i></i>
+          <span>成方</span><i></i><span>成集</span><i></i><span>成洲</span><i></i><span>落子</span><i></i><span>运子</span><i></i><span>打码</span><i></i><span>十八子</span><i></i><span>六洲</span><i></i>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────── Atlas ───────────────────────────── -->
+      <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index"><span>01</span> Replay Desk · 打谱台</p>
+            <h2 id="atlas-title">一局一局，<br class="mobile-break" /><em>看清楚每一手。</em></h2>
+          </div>
+          <p class="section-intro">
+            点选任意一局棋谱，再拖动时间轴或按空格播放。棋盘上的金色光圈是刚行动的那颗子，虚线空圈是这一手按谱提掉的子。
+          </p>
+        </div>
+
+        <div id="record-list" class="record-list" role="group" aria-label="五局原始棋谱"></div>
+
+        <div id="workbench" class="workbench">
+          <div class="board-column">
+            <div id="sample-banner" class="sample-banner"></div>
+
+            <div class="board-stage">
+              <div class="stage-head">
+                <div class="stage-title">
+                  <span class="stage-number" id="current-number">01</span>
+                  <div>
+                    <p class="micro-label" id="current-group">第一组 · 对弈手记</p>
+                    <h3 id="current-title">对战谱 p1</h3>
+                  </div>
+                </div>
+                <div class="stage-turn">
+                  <span id="phase-badge" class="phase-badge">布局阶段</span>
+                  <span id="turn-dots" class="turn-dots" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="board-zone">
+                <div class="board-frame">
+                  <div id="replay-board" class="board-host" role="img" aria-label="当前棋局盘面"></div>
+                </div>
+                <div class="board-side-note" id="board-side-note" aria-hidden="true"></div>
+              </div>
+
+              <div class="board-legend" aria-label="图例">
+                <span><i class="legend-stone legend-a"></i>a 方 · 墨子</span>
+                <span><i class="legend-stone legend-b"></i>b 方 · 朱子</span>
+                <span class="legend-last"><i></i>刚行动的子</span>
+                <span class="legend-ghost"><i></i>本手被提位置</span>
+              </div>
+            </div>
+
+            <div class="transport" aria-label="打谱控制">
+              <div class="transport-buttons">
+                <button type="button" class="icon-btn" id="btn-first" aria-label="回到空盘" title="回到空盘（Home）">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-9 6 9 6z" /></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-prev" aria-label="上一步" title="上一步（←）">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-8 7 8 7z" /></svg>
+                </button>
+                <button type="button" class="play-btn" id="btn-play" aria-label="自动播放" title="播放 / 暂停（空格）">
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-next" aria-label="下一步" title="下一步（→）">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 8 7-8 7z" /></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-last" aria-label="跳到最后一步" title="跳到最后一步（End）">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l9 6-9 6z" /></svg>
+                </button>
+              </div>
+
+              <div class="scrubber">
+                <div class="scrubber-top">
+                  <span class="scrubber-label">时间轴</span>
+                  <span class="ply-readout"><b id="ply-current">36</b><span> / </span><span id="ply-total">42</span> 步</span>
+                </div>
+                <input id="ply-range" class="ply-range" type="range" min="0" max="42" step="1" value="36" aria-label="回放步数" />
+                <div class="scrubber-marks">
+                  <span>空盘</span>
+                  <button type="button" id="jump-boundary" class="mark-button">布局结束 · 第 36 步</button>
+                  <span>记录末步</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="move-strip">
+              <div class="move-strip-head">
+                <span>逐手索引</span>
+                <small>点按可跳转</small>
+              </div>
+              <div id="move-list" class="move-list" role="list" aria-label="逐手索引"></div>
+            </div>
+          </div>
+
+          <aside class="inspector" aria-label="当前步骤详情">
+            <div class="inspector-card step-card">
+              <div class="inspector-topline">
+                <span class="micro-label">当前一手</span>
+                <span id="step-phase" class="soft-badge">布局阶段</span>
+              </div>
+              <div class="step-heading">
+                <span id="step-side" class="side-chip side-a">a</span>
+                <h3 id="step-headline">落子 <span class="coord">0,1</span></h3>
+              </div>
+              <p id="step-desc" class="step-desc"></p>
+
+              <div id="pattern-block" class="detail-block">
+                <span class="detail-label">这一手新形成的阵型</span>
+                <div id="step-patterns" class="tag-row"></div>
+              </div>
+
+              <div id="capture-block" class="detail-block capture-block" hidden>
+                <span class="detail-label">谱载提子</span>
+                <div id="step-captures" class="capture-list"></div>
+              </div>
+
+              <div id="notes-block" class="detail-block note-block" hidden>
+                <span class="detail-label">谱边批注</span>
+                <div id="step-notes"></div>
+              </div>
+
+              <div id="warning-block" class="detail-block warning-block" hidden>
+                <span class="detail-label">回放时的提醒</span>
+                <div id="step-warnings"></div>
+              </div>
+
+              <div id="notation-block" class="notation-block">
+                <span class="detail-label">原谱写法</span>
+                <pre id="step-notation" tabindex="0" aria-label="当前步骤的原始谱文"></pre>
+              </div>
+            </div>
+
+            <div class="inspector-card board-count-card">
+              <div class="inspector-topline">
+                <span class="micro-label">此刻盘面</span>
+                <span id="stones-total" class="soft-badge">共 32 子</span>
+              </div>
+              <div class="counts-row">
+                <div class="side-count side-count-a">
+                  <span class="count-name"><i class="dot dot-a"></i>a 方 · 墨子</span>
+                  <strong id="count-a">16</strong>
+                </div>
+                <div class="side-count side-count-b">
+                  <span class="count-name"><i class="dot dot-b"></i>b 方 · 朱子</span>
+                  <strong id="count-b">16</strong>
+                </div>
+              </div>
+              <div class="ratio-bar" aria-hidden="true"><i id="ratio-a"></i><i id="ratio-b"></i></div>
+              <div class="counts-foot">
+                <span id="count-empty">空位 4</span>
+                <span id="count-captured">谱载已提 4 颗</span>
+              </div>
+            </div>
+
+            <div class="inspector-card raw-card">
+              <details open>
+                <summary>
+                  <span class="micro-label">原始谱文</span>
+                  <span class="raw-summary-meta"><span id="raw-count">共 58 行</span><i aria-hidden="true"></i></span>
+                </summary>
+                <div id="raw-lines" class="raw-lines" tabindex="0" aria-label="带行号的原始棋谱"></div>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── Notes ───────────────────────────── -->
+      <section class="notes" id="notes" aria-labelledby="notes-title">
+        <div class="notes-inner">
+          <div class="section-heading heading-light">
+            <div>
+              <p class="section-index"><span>02</span> Field Notes · 规则观察</p>
+              <h2 id="notes-title">我们读出的，<br /><em>和还不能确定的。</em></h2>
+            </div>
+            <p class="section-intro">
+              打谱台只负责如实呈现：棋子在哪里、哪一步形成了什么阵型、原稿写了提掉哪颗子。至于“应不应该提”，我们把观察和推断分开说。
+            </p>
+          </div>
+
+          <div class="evidence-grid">
+            <article class="evidence-card evidence-fact">
+              <header>
+                <span class="evidence-mark"><i></i>从棋谱里可以直接验证</span>
+                <span class="evidence-confidence">证据 · 已坐实</span>
+              </header>
+              <h3>先看盘的，是这三件小事</h3>
+              <ul class="fact-list">
+                <li>
+                  <span class="fact-no" data-no="01"></span>
+                  <div>
+                    <h4>6 × 6 个点，每方 18 颗子，分两段走。</h4>
+                    <p>第一组三局在布局阶段各落 18 子，随后进入「运子」。坐标从 0 到 5，手记里白纸黑字写着。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="fact-no" data-no="02"></span>
+                  <div>
+                    <h4>「铺满」不是字面意义上的 36 格全满。</h4>
+                    <p>p1 写到「已铺满」时盘面只有 32 颗子；p2、p3 是 34 颗。布局阶段被提掉的子已经离开盘面，这个标记更适合理解为“双方都下完了 18 颗”。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="fact-no" data-no="03"></span>
+                  <div>
+                    <h4>布局阶段也能提子，而且写法很隐蔽。</h4>
+                    <p><code>a 0,1</code> 成方后紧跟着的 <code>a 2,1</code> 不是又落一子，而是提掉 b 方原本在 (2,1) 的子。第一组三局的布局提子，全部出现在新成方之后。</p>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="evidence-card evidence-open">
+              <header>
+                <span class="evidence-mark"><i></i>还需要向原作者确认</span>
+                <span class="evidence-confidence">证据 · 待验证</span>
+              </header>
+              <h3>吃子资格，还不能写死成一套引擎</h3>
+              <p class="open-lede">
+                六洲棋流传很广，各地细则并不相同。公开资料里，有的说成六吃 2 子，有的说成洲打码 3 颗；连什么算「成集」都有不同说法。
+              </p>
+              <div class="compare-mini" role="table" aria-label="公开规则与第一组棋谱的对照">
+                <div class="compare-row compare-head" role="row">
+                  <span role="columnheader">观察到的阵型</span>
+                  <span role="columnheader">棋谱里怎么记</span>
+                </div>
+                <div class="compare-row" role="row">
+                  <span role="cell"><b>成方</b><small>2×2 小方格</small></span>
+                  <span role="cell">第一组布局阶段 8 次提子，均伴随新成方。</span>
+                </div>
+                <div class="compare-row" role="row">
+                  <span role="cell"><b>六连</b><small>成洲？</small></span>
+                  <span role="cell">p1 整列贯通的下一手，一次提了 3 颗。</span>
+                </div>
+                <div class="compare-row" role="row">
+                  <span role="cell"><b>三、四连</b><small>横竖或斜线</small></span>
+                  <span role="cell">有时提 1 颗，有时不提；不能一概而论。</span>
+                </div>
+              </div>
+              <p class="open-foot">
+                <strong>尤其是第二组两局：</strong>作者自己就注明「另一个人，可能是玩法不一样或者不懂规则」，还留下了“想拿 3,3 不让拿”的现场批注。所以它们是有价值的争议样本，不是判例。
+              </p>
+              <a class="text-link" href="docs/RULES.md">
+                阅读整理笔记：记谱法、公开规则与全部待确认项
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="pattern-deck" aria-label="三种常见阵型">
+            <div class="pattern-tile">
+              <div class="pattern-glyph glyph-square" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div>
+                <h4>成方 <small>Fāng</small></h4>
+                <p>四颗同色子占住一个小方格。它是这套棋谱里最清楚、最稳定的提子信号。</p>
+              </div>
+            </div>
+            <div class="pattern-tile">
+              <div class="pattern-glyph glyph-diagonal" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div>
+                <h4>成集 <small>Jí</small></h4>
+                <p>三到五颗子连成斜线，两端抵住相邻的边线。具体几颗提几子，各地口径不同。</p>
+              </div>
+            </div>
+            <div class="pattern-tile">
+              <div class="pattern-glyph glyph-line" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div>
+                <h4>成洲 <small>Zhōu</small></h4>
+                <p>六颗子贯通一条直线。打谱台把它记作「六连」，第一组里它出现时，一次带走了三颗敌子。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── About ───────────────────────────── -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-inner">
+          <div class="about-lead">
+            <p class="section-index"><span>03</span> Source & Method · 资料与方法</p>
+            <h2 id="about-title">这些棋谱，<br class="mobile-break" /><em>从哪里来？</em></h2>
+            <p>
+              项目仓库是
+              <a href="https://github.com/123qiu-jie/six-continents-chess-" target="_blank" rel="noopener noreferrer">123qiu-jie/six-continents-chess-</a>。
+              起点只有一份 44 字节的 README 和一个 2.4 KB 的压缩包，里面是五份六洲棋手写棋谱。
+            </p>
+            <p>
+              我们没有改动原稿的一个字：<code>data/raw/</code> 是逐字解压副本。打谱台里的解析、阵型标注和疑点提示，是在原文之上的阅读辅助；对弈台则把这套观察变成了一套公开声明的可玩规则。
+            </p>
+            <div class="source-actions">
+              <a class="btn btn-ink" href="data/raw/六周对战谱p1.txt" target="_blank">看一份原始手记</a>
+              <a class="btn btn-outline" href="https://github.com/123qiu-jie/six-continents-chess-" target="_blank" rel="noopener noreferrer">访问项目仓库 ↗</a>
+            </div>
+          </div>
+
+          <div class="about-meta">
+            <div class="meta-row"><span>原始压缩包</span><b>六周对战谱.zip</b></div>
+            <div class="meta-row"><span>归档指纹 · SHA-256</span><code title="4cdf82fd67ee524f146f65ec828de511ba1bcf698960fff77be9641c5e874ab1">4cdf82fd67ee524f…</code></div>
+            <div class="meta-row"><span>起点快照提交</span><code title="20e9066a0bee0ab10b29afe5a9cace6639db2ec8702e7634228f5b1a23de6945">20e9066a0bee…</code></div>
+            <div class="meta-row"><span>公开资料参考</span><a href="http://szb.bozhou.cn/bzb/html/2013-05/24/content_144272.htm" target="_blank" rel="noopener noreferrer">亳州晚报《意趣无穷的“六洲棋”》2013-05-24 ↗</a></div>
+            <div class="meta-row"><span>本项目</span><b>棋谱档案 · 规则观察 · 可玩对弈台 · v0.2</b></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-small" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" /><g fill="#f5eddc"><circle cx="13" cy="13" r="3.2" /><circle cx="20" cy="13" r="3.2" /><circle cx="27" cy="13" r="3.2" /><circle cx="13" cy="20" r="3.2" /><circle cx="20" cy="20" r="3.2" fill="#e16543" /><circle cx="27" cy="20" r="3.2" /><circle cx="13" cy="27" r="3.2" /><circle cx="20" cy="27" r="3.2" /><circle cx="27" cy="27" r="3.2" /></g></svg>
+          </span>
+          <div><b>六洲棋谱室</b><small>给民间手记，一个可以逐手回看的现在。</small></div>
+        </div>
+        <p class="footer-fine">原始棋谱资料权利归原作者；本站是公开的资料整理与可玩化尝试，不代表任何官方规则口径。</p>
+        <a class="back-top" href="#top">回到开头 <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

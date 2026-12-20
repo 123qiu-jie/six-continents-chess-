@@ -1,0 +1,20 @@
+{
+  "name": "six-continents-chess",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "六洲棋（六周棋）数字棋谱室与可玩对弈台：逐手回放五局手抄棋谱，也可以人机对弈或双人对坐。",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "data": "node scripts/build-data.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke:ui": "node scripts/smoke-ui.mjs",
+    "smoke:game": "node scripts/smoke-game.mjs",
+    "smoke": "node scripts/smoke-ui.mjs && node scripts/smoke-game.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
